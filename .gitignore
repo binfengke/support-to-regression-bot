@@ -1,0 +1,7 @@
+node_modules/
+dist/
+sample-output/
+support-regression-output/
+coverage/
+.env
+*.log

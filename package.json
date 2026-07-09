@@ -1,0 +1,37 @@
+{
+  "name": "support-to-regression-bot",
+  "version": "0.1.0",
+  "description": "Turn support tickets into redacted bug reports, defect classifications, and regression test candidates.",
+  "type": "module",
+  "bin": {
+    "support-to-regression-bot": "dist/cli.js",
+    "s2r": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test tests/redactor.test.ts tests/analyzer.test.ts tests/reporters.test.ts tests/skeleton.test.ts",
+    "check": "npm run build && npm test",
+    "sample": "tsx src/cli.ts analyze --input examples/customer-ticket.md --output-dir sample-output"
+  },
+  "keywords": [
+    "qa",
+    "support",
+    "regression-testing",
+    "playwright",
+    "bug-report",
+    "sdet"
+  ],
+  "author": "Binfeng Ke",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
